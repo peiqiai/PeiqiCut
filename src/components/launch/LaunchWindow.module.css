@@ -1,0 +1,564 @@
+.electronDrag {
+	-webkit-app-region: drag;
+}
+
+.electronNoDrag {
+	-webkit-app-region: no-drag;
+}
+
+.bar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: max-content;
+	max-width: 1200px;
+	background: var(--launch-bar-bg);
+	border: 1px solid var(--launch-bar-border);
+	border-radius: 20px;
+	padding: 11px 20px 11px 18px;
+	box-shadow: var(--launch-bar-shadow);
+	overflow: hidden;
+	position: relative;
+	transform-origin: center bottom;
+	contain: layout paint style;
+	transform: translateZ(0);
+}
+
+.barStateViewport {
+	position: relative;
+	display: flex;
+	align-items: center;
+	flex: 0 1 auto;
+	min-height: 46px;
+	min-width: fit-content;
+	padding-right: 2px;
+}
+
+.barState {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 0 1 auto;
+	white-space: nowrap;
+	min-width: fit-content;
+	pointer-events: auto;
+}
+
+.sep {
+	width: 1px;
+	height: 26px;
+	background: var(--launch-border-strong);
+	margin: 0 6px;
+	flex-shrink: 0;
+}
+
+.ib {
+	position: relative;
+	width: 40px;
+	height: 40px;
+	border-radius: 11px;
+	border: none;
+	background: transparent;
+	color: var(--launch-text-muted);
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.15s ease;
+	flex-shrink: 0;
+}
+
+.ib:hover {
+	background: var(--launch-hover);
+	color: var(--launch-text);
+}
+
+.ibActive {
+	color: #3d8bff;
+}
+
+.ibActive:hover {
+	color: #62a4ff;
+}
+
+.ibRed {
+	color: #f43f5e;
+}
+
+.ibRed:hover {
+	color: #ff5a75;
+}
+
+.ibGreen {
+	color: #34d399;
+}
+
+.ibGreen:hover {
+	color: #4eeeb0;
+}
+
+/* Above recordingWebcamPreview (480), HUD chrome (120), and bubble 特效 panel (12000). */
+.hudToolbarMenu {
+	position: relative;
+	z-index: 35000;
+}
+
+.menuCard {
+	width: 300px;
+	max-height: 400px;
+	overflow-y: auto;
+	background: var(--launch-surface);
+	border: 1px solid var(--launch-border);
+	border-radius: 16px;
+	backdrop-filter: blur(var(--launch-popover-blur, 24px))
+		saturate(var(--launch-popover-saturate, 145%));
+	-webkit-backdrop-filter: blur(var(--launch-popover-blur, 24px))
+		saturate(var(--launch-popover-saturate, 145%));
+	padding: 8px;
+	margin-top: auto;
+	margin-bottom: 8px;
+	box-shadow: var(--launch-bar-shadow);
+	pointer-events: auto;
+	animation: menuCardIn 0.18s ease;
+}
+
+@keyframes menuCardIn {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.menuCard::-webkit-scrollbar {
+	width: 4px;
+}
+
+.menuCard::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.menuCard::-webkit-scrollbar-thumb {
+	background: var(--launch-border-strong);
+	border-radius: 10px;
+}
+
+.ddLabel {
+	font-size: 9px;
+	font-weight: 600;
+	color: var(--launch-label);
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	padding: 6px 10px 4px;
+}
+
+.ddItem {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 8px 10px;
+	border-radius: 8px;
+	border: none;
+	background: transparent;
+	font-size: 12px;
+	color: var(--launch-text-muted);
+	cursor: pointer;
+	transition: all 0.12s ease;
+	text-align: left;
+}
+
+.ddItem:hover {
+	background: var(--launch-hover);
+	color: var(--launch-text);
+}
+
+.ddItemSelected {
+	background: var(--launch-selected);
+	color: var(--launch-accent);
+}
+
+.finalizingState {
+	display: inline-flex;
+	align-items: center;
+	gap: 11px;
+	min-width: 238px;
+	color: #eeeef2;
+}
+
+.finalizingSpin {
+	color: #3d8bff;
+	animation: finalizingSpin 0.9s linear infinite;
+}
+
+.finalizingCopy {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.15;
+}
+
+.finalizingCopy small {
+	color: #8a8a96;
+	font-size: 10px;
+	font-weight: 600;
+}
+
+@keyframes finalizingSpin {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.recBtn {
+	position: relative;
+	width: 46px;
+	height: 46px;
+	border-radius: 50%;
+	border: none;
+	background: #f43f5e;
+	color: #fff;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: all 0.2s ease;
+	flex-shrink: 0;
+	box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.3);
+}
+
+.recBtn:hover {
+	background: #ff5a75;
+	box-shadow: 0 0 0 6px rgba(244, 63, 94, 0.15);
+}
+
+.recBtn:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.recBtn:disabled:hover {
+	background: #f43f5e;
+	box-shadow: none;
+}
+
+.recBtnObs {
+	background: #7c3aed;
+	box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.3);
+}
+
+.recBtnObs:hover {
+	background: #8b5cf6;
+	box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.15);
+}
+
+.recordingBackendGroup {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 3px;
+	flex-shrink: 0;
+	max-width: 320px;
+}
+
+.recordingBackendRow {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.recordingBackendSegment {
+	display: inline-flex;
+	padding: 3px;
+	border-radius: 12px;
+	background: var(--launch-surface);
+	border: 1px solid var(--launch-border);
+	flex-shrink: 0;
+}
+
+.recordingBackendOption {
+	padding: 7px 11px;
+	border-radius: 9px;
+	border: none;
+	background: transparent;
+	font-size: 11px;
+	font-weight: 600;
+	color: var(--launch-text-muted);
+	cursor: pointer;
+	transition: all 0.15s ease;
+	white-space: nowrap;
+}
+
+.recordingBackendOption:hover {
+	color: var(--launch-text);
+	background: var(--launch-hover);
+}
+
+.recordingBackendOptionSelected {
+	background: var(--launch-hover);
+	color: var(--launch-text);
+	box-shadow: inset 0 0 0 1px var(--launch-border-strong);
+}
+
+.recordingBackendAudioHint {
+	margin: 0;
+	font-size: 9px;
+	font-weight: 500;
+	color: var(--launch-text-muted);
+	max-width: 300px;
+	text-align: center;
+	line-height: 1.3;
+	white-space: normal;
+}
+
+.recordingAudioObsMuted {
+	opacity: 0.45;
+}
+
+.recDot {
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background: #fff;
+	transition: all 0.2s ease;
+}
+
+.stopSquare {
+	width: 15px;
+	height: 15px;
+	border-radius: 3px;
+	background: #fff;
+}
+
+.recDotBlink {
+	animation: blink 1.2s ease-in-out infinite;
+}
+
+.recordingWebcamPreview {
+	position: fixed;
+	right: 32px;
+	bottom: 120px;
+	left: auto;
+	top: auto;
+	height: 288px;
+	width: 288px;
+	overflow: visible;
+	border-radius: 24px;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+	will-change: transform;
+	z-index: 480;
+	isolation: isolate;
+}
+
+/* Compact mode: separate fixed-size hud-webcam-bubble BrowserWindow. */
+.recordingWebcamPreviewDetachedWindow {
+	inset: 0;
+	right: auto;
+	bottom: auto;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+}
+
+.recordingWebcamPreviewDetachedWindow .recordingWebcamPreviewMediaHost {
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+/* Inset drag target — window edges stay free for native thickFrame resize. */
+
+
+.recordingWebcamPreviewDetachedWindow .recordingWebcamPreviewMediaLayer {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	object-fit: cover;
+}
+
+.recordingWebcamPreviewMediaHost {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border-radius: inherit;
+	background: var(--launch-surface);
+	border: 1px solid var(--launch-border-strong);
+	box-shadow: var(--launch-bar-shadow);
+}
+
+/* Keep the pill toolbar under the recording bubble + v2 特效 panel. */
+.hudChromeStack {
+	position: relative;
+	z-index: 120;
+}
+
+.recordingWebcamPreviewMediaLayer {
+	position: absolute;
+	inset: 0;
+	display: block;
+	height: 100%;
+	width: 100%;
+	object-fit: cover;
+	border-radius: inherit;
+	overflow: hidden;
+	transform: scaleX(-1) translateZ(0);
+	z-index: 0;
+}
+
+.recordingWebcamPreviewVideoSink {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+	overflow: hidden;
+}
+
+.recordingWebcamPreview:active {
+	cursor: grabbing;
+}
+
+.recordingWebcamPreviewVideo {
+	display: block;
+	height: 100%;
+	width: 100%;
+	object-fit: cover;
+	border-radius: inherit;
+	overflow: hidden;
+	transform: translateZ(0);
+}
+
+@keyframes blink {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.2;
+	}
+}
+
+.micSelect {
+	color-scheme: dark;
+}
+
+.micSelect option {
+	background-color: #1a1a22;
+	color: #eeeef2;
+}
+
+.captureSettingsGroup {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	flex-shrink: 0;
+}
+
+.captureSettingChip {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 7px 10px;
+	border-radius: 10px;
+	border: 1px solid var(--launch-border);
+	background: var(--launch-surface);
+	color: var(--launch-text);
+	font-size: 11px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	white-space: nowrap;
+}
+
+.captureSettingChip:hover:not(:disabled) {
+	border-color: var(--launch-border-strong);
+	background: var(--launch-hover);
+}
+
+.hudLevelIconBtn {
+	position: relative;
+	width: 40px;
+	height: 40px;
+	border-radius: 11px;
+	border: none;
+	background: transparent;
+	color: var(--launch-text-muted);
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.hudLevelIconBtn:hover {
+	background: var(--launch-hover);
+	color: var(--launch-text);
+}
+
+.hudLevelRingSvg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+}
+
+.hudLevelRingTrack {
+	stroke: rgba(52, 211, 153, 0.18);
+	stroke-width: 2.5;
+}
+
+.hudLevelRingMeter {
+	stroke: #34d399;
+	stroke-width: 2.5;
+	stroke-linecap: round;
+	transition: stroke-dashoffset 0.08s linear, opacity 0.1s linear;
+}
+
+.hudLevelIconContent {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+}
+
+.webcamToolbarTriggerWrap {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+}
+
+.webcamToolbarPip {
+	position: absolute;
+	left: -4px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 22px;
+	height: 22px;
+	border-radius: 999px;
+	overflow: hidden;
+	border: 1px solid var(--launch-border-strong);
+	background: #0f0f14;
+	pointer-events: none;
+	z-index: 2;
+}
+
+.webcamToolbarPipVideo {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}

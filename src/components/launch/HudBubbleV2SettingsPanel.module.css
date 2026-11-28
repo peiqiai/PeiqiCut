@@ -1,0 +1,139 @@
+.root {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	z-index: 40;
+}
+
+.toggle {
+	pointer-events: auto;
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	z-index: 90;
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	border-radius: 8px;
+	padding: 4px 8px;
+	font-size: 11px;
+	line-height: 1.2;
+	color: #fff;
+	background: rgba(15, 23, 42, 0.72);
+	cursor: pointer;
+	backdrop-filter: blur(8px);
+}
+
+.toggle:hover {
+	background: rgba(30, 41, 59, 0.88);
+}
+
+.panelPortaledBubbleWindow {
+	z-index: 20000;
+	max-height: none;
+	flex: 1;
+}
+
+.panelPortaled {
+	pointer-events: auto;
+	max-height: min(320px, 56vh);
+	display: flex;
+	flex-direction: column;
+	border-radius: 12px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	background: rgba(15, 23, 42, 0.92);
+	backdrop-filter: blur(10px);
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+	overflow: hidden;
+}
+
+.tabs {
+	display: flex;
+	gap: 2px;
+	padding: 6px 6px 0;
+}
+
+.tab,
+.tabActive {
+	flex: 1;
+	border: none;
+	border-radius: 8px 8px 0 0;
+	padding: 6px 4px;
+	font-size: 11px;
+	cursor: pointer;
+	color: rgba(255, 255, 255, 0.75);
+	background: transparent;
+}
+
+.tabActive {
+	color: #fff;
+	background: rgba(255, 255, 255, 0.12);
+}
+
+.body {
+	overflow-y: auto;
+	padding: 8px 10px 10px;
+}
+
+.row,
+.checkRow,
+.fileRow {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 6px;
+	font-size: 11px;
+	color: rgba(255, 255, 255, 0.92);
+}
+
+.fileRow {
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.rowLabel {
+	min-width: 52px;
+	flex-shrink: 0;
+}
+
+.range {
+	flex: 1;
+	min-width: 0;
+	accent-color: #f59e0b;
+}
+
+.rowValue {
+	width: 28px;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.85;
+}
+
+.rowHint {
+	display: block;
+	margin: -2px 0 8px;
+	font-size: 10px;
+	line-height: 1.3;
+	color: rgba(255, 255, 255, 0.55);
+}
+
+.select {
+	flex: 1;
+	min-width: 0;
+	font-size: 11px;
+	border-radius: 6px;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	background: rgba(0, 0, 0, 0.25);
+	color: #fff;
+	padding: 4px 6px;
+}
+
+.color {
+	width: 36px;
+	height: 24px;
+	padding: 0;
+	border: none;
+	background: transparent;
+}
+
+.checkRow input {
+	accent-color: #f59e0b;
+}

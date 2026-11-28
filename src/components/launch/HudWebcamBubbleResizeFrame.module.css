@@ -1,0 +1,80 @@
+.root {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+
+/* Invisible resize rails — cursor only, no visible chrome. */
+.edge {
+	position: absolute;
+	z-index: 65;
+	pointer-events: auto;
+	touch-action: none;
+	background: transparent;
+}
+
+.edge_n,
+.edge_s {
+	left: var(--bubble-resize-hit, 10px);
+	right: var(--bubble-resize-hit, 10px);
+	height: var(--bubble-resize-hit, 10px);
+}
+
+.edge_n {
+	top: 0;
+	cursor: ns-resize;
+}
+
+.edge_s {
+	bottom: 0;
+	cursor: ns-resize;
+}
+
+.edge_e,
+.edge_w {
+	top: var(--bubble-resize-hit, 10px);
+	bottom: var(--bubble-resize-hit, 10px);
+	width: var(--bubble-resize-hit, 10px);
+}
+
+.edge_e {
+	right: 0;
+	cursor: ew-resize;
+}
+
+.edge_w {
+	left: 0;
+	cursor: ew-resize;
+}
+
+.edge_ne,
+.edge_nw,
+.edge_se,
+.edge_sw {
+	width: calc(var(--bubble-resize-hit, 10px) * 1.6);
+	height: calc(var(--bubble-resize-hit, 10px) * 1.6);
+}
+
+.edge_ne {
+	top: 0;
+	right: 0;
+	cursor: nesw-resize;
+}
+
+.edge_nw {
+	top: 0;
+	left: 0;
+	cursor: nwse-resize;
+}
+
+.edge_se {
+	right: 0;
+	bottom: 0;
+	cursor: nwse-resize;
+}
+
+.edge_sw {
+	left: 0;
+	bottom: 0;
+	cursor: nesw-resize;
+}

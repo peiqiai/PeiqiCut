@@ -1,0 +1,78 @@
+{
+	"version": 1,
+	"providerNote": "Built-in royalty-free: SoundHelix demos + Incompetech (Kevin MacLeod). No API key required. Publish with attribution where noted.",
+	"tracks": [
+		{
+			"id": "soundhelix-song-1",
+			"title": "SoundHelix Song 1",
+			"genre": "Electronic",
+			"tags": ["upbeat", "corporate", "background"],
+			"durationSec": 372,
+			"previewUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+			"downloadUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+			"provider": "soundhelix",
+			"license": "SoundHelix Audio Examples — free use with attribution",
+			"attribution": "Thomas Pfau / SoundHelix.com"
+		},
+		{
+			"id": "soundhelix-song-2",
+			"title": "SoundHelix Song 2",
+			"genre": "Rock",
+			"tags": ["energetic", "guitar", "background"],
+			"durationSec": 425,
+			"previewUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+			"downloadUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+			"provider": "soundhelix",
+			"license": "SoundHelix Audio Examples — free use with attribution",
+			"attribution": "Thomas Pfau / SoundHelix.com"
+		},
+		{
+			"id": "soundhelix-song-3",
+			"title": "SoundHelix Song 3",
+			"genre": "Ambient",
+			"tags": ["calm", "soft", "background"],
+			"durationSec": 340,
+			"previewUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+			"downloadUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+			"provider": "soundhelix",
+			"license": "SoundHelix Audio Examples — free use with attribution",
+			"attribution": "Thomas Pfau / SoundHelix.com"
+		},
+		{
+			"id": "soundhelix-song-4",
+			"title": "SoundHelix Song 4",
+			"genre": "Pop",
+			"tags": ["bright", "modern", "background"],
+			"durationSec": 300,
+			"previewUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+			"downloadUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+			"provider": "soundhelix",
+			"license": "SoundHelix Audio Examples — free use with attribution",
+			"attribution": "Thomas Pfau / SoundHelix.com"
+		},
+		{
+			"id": "soundhelix-song-5",
+			"title": "SoundHelix Song 5",
+			"genre": "Cinematic",
+			"tags": ["dramatic", "film", "background"],
+			"durationSec": 360,
+			"previewUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
+			"downloadUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
+			"provider": "soundhelix",
+			"license": "SoundHelix Audio Examples — free use with attribution",
+			"attribution": "Thomas Pfau / SoundHelix.com"
+		},
+		{
+			"id": "soundhelix-song-6",
+			"title": "SoundHelix Song 6",
+			"genre": "Lo-fi",
+			"tags": ["chill", "relaxed", "background"],
+			"durationSec": 320,
+			"previewUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3",
+			"downloadUrl": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3",
+			"provider": "soundhelix",
+			"license": "SoundHelix Audio Examples — free use with attribution",
+			"attribution": "Thomas Pfau / SoundHelix.com"
+		}
+	]
+}

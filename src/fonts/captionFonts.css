@@ -1,0 +1,41 @@
+/*
+ * Bundled caption fonts. All four are licensed under the SIL Open Font License 1.1,
+ * which allows bundling and redistribution inside this application.
+ *
+ *   Smiley Sans            得意黑     https://github.com/atelier-anchor/smiley-sans
+ *   ZCOOL KuaiLe           站酷快乐体  https://fonts.google.com/specimen/ZCOOL+KuaiLe
+ *   ZCOOL QingKe HuangYou  站酷高端黑  https://fonts.google.com/specimen/ZCOOL+QingKe+HuangYou
+ *   Ma Shan Zheng          马善政毛笔  https://fonts.google.com/specimen/Ma+Shan+Zheng
+ */
+
+@font-face {
+	font-family: "Smiley Sans";
+	src: url("./SmileySans-Oblique.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: block;
+}
+
+@font-face {
+	font-family: "ZCOOL KuaiLe";
+	src: url("./ZCOOLKuaiLe-Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: block;
+}
+
+@font-face {
+	font-family: "ZCOOL QingKe HuangYou";
+	src: url("./ZCOOLQingKeHuangYou-Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: block;
+}
+
+@font-face {
+	font-family: "Ma Shan Zheng";
+	src: url("./MaShanZheng-Regular.ttf") format("truetype");
+	font-weight: 400;
+	font-style: normal;
+	font-display: block;
+}

@@ -1,0 +1,27 @@
+---
+description: After code changes, build Windows app and run unpacked exe (stop locking processes first)
+alwaysApply: true
+---
+
+# Recordly：改完自动编译并运行
+
+完成用户请求的**代码改动**后（修 bug、加功能、改 electron/前端），在同轮对话内**默认执行**，除非用户明确说「只改代码不运行」「不要打包」：
+
+## 流程
+
+1. **结束占用**：若上一次打包失败且提示 `app.asar` 被占用，先结束正在运行的 `Recordly` 进程。
+2. **编译**：在仓库根目录 `G:\deepseek工作\recordly-src-v140` 运行 `npm run build:app`（含 tsc + vite + electron main smoke）。
+3. **打包目录版**：`npx electron-builder --win --dir --config.directories.output=release-fresh8`  
+   - 不要写入已被占用的 `release\win-unpacked`，优先 **release-fresh8**。
+   - 需要给用户安装包时再加：`npx electron-builder --win --config.directories.output=release-fresh8`。
+4. **运行**：启动 `release-fresh8\win-unpacked\Recordly.exe` 供用户验证（不要只改代码不启动）。
+5. **汇报**：简短说明安装包路径（`release-fresh8\Recordly-windows-x64.exe`）与当前验证的是哪版。
+
+## 环境
+
+- Windows 打包可设 `ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/`。
+- 仅文档/注释/i18n 文案且用户未要求运行时，可跳过打包；有 electron 或 HUD/编辑器逻辑变更则**必须**编译运行。
+
+## 开发替代
+
+用户明确要热更新时可用 `npm run dev`；否则默认给 **fresh8 目录版** 更接近安装包行为。
